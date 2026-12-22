@@ -1,0 +1,288 @@
+{
+  "info": {
+    "_postman_id": "f1b2647d-d305-477f-9faa-f8858d8b2491",
+    "name": "QA API Testing Automation",
+    "description": "Testes de API REST (positivos e negativos) usando a API pública JSONPlaceholder.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61016609",
+    "_collection_link": "https://go.postman.co/collection/61016609-f1b2647d-d305-477f-9faa-f8858d8b2491?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GET - Consultar usuário por ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status HTTP deve ser 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"O usuário deve possuir ID 1\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"O usuário deve possuir um e-mail válido\", function () {",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.email).to.match(",
+              "        /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/",
+              "    );",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET - Consultar usuário inexistente",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Deve retornar HTTP 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Deve retornar um JSON vazio\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "    pm.expect(response).to.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Tempo de resposta inferior a 2000 ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/99999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "99999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "POST - Criar usuário",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status HTTP deve ser 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Nome deve ser retornado corretamente\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.name).to.eql(\"Vinicius Leite\");",
+              "});",
+              "",
+              "pm.test(\"E-mail deve ser retornado corretamente\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.email).to.eql(\"vinicius.qa@example.com\");",
+              "});",
+              "",
+              "pm.test(\"Resposta deve conter um ID\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.have.property(\"id\");",
+              "});",
+              "pm.test(\"Contrato JSON deve estar correto\", function () {",
+              "",
+              "    const schema = {",
+              "        type: \"object\",",
+              "        required: [\"id\", \"name\", \"username\", \"email\"],",
+              "        properties: {",
+              "            id: {",
+              "                type: \"integer\"",
+              "            },",
+              "            name: {",
+              "                type: \"string\"",
+              "            },",
+              "            username: {",
+              "                type: \"string\"",
+              "            },",
+              "            email: {",
+              "                type: \"string\"",
+              "            }",
+              "        }",
+              "    };",
+              "",
+              "    pm.response.to.have.jsonSchema(schema);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vinicius Leite\",\n  \"username\": \"vinisleite\",\n  \"email\": \"vinicius.qa@example.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PUT - Atualizar usuário",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status HTTP deve ser 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Nome deve ser atualizado corretamente\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.name).to.eql(\"Vinicius Leite QA\");",
+              "});",
+              "",
+              "pm.test(\"ID do usuário deve permanecer 1\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.id).to.eql(1);",
+              "});",
+              "",
+              "pm.test(\"E-mail deve permanecer correto\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.email).to.eql(\"vinicius.qa@example.com\");",
+              "});",
+              "",
+              "pm.test(\"Resposta deve conter os campos obrigatórios\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.include.all.keys(",
+              "    \"id\",",
+              "    \"name\",",
+              "    \"username\",",
+              "    \"email\"",
+              "    );",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"id\": 1,\r\n  \"name\": \"Vinicius Leite QA\",\r\n  \"username\": \"vinisleite\",\r\n  \"email\": \"vinicius.qa@example.com\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/users/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DELETE - Excluir usuário",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status HTTP deve ser 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Resposta deve ser um objeto JSON vazio\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response).to.be.an(\"object\");",
+              "    pm.expect(response).to.be.empty;",
+              "});",
+              "",
+              "pm.test(\"Tempo de resposta inferior a 2000 ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/users/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
