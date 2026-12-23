@@ -1,5 +1,7 @@
 # QA API Testing Automation
 
+[![API Tests - Newman](https://github.com/vinisleite/qa-api-testing-postman/actions/workflows/api-tests.yml/badge.svg)](https://github.com/vinisleite/qa-api-testing-postman/actions/workflows/api-tests.yml)
+
 Testes de API REST com Postman e JavaScript, usando a API pública [JSONPlaceholder](https://jsonplaceholder.typicode.com).
 
 ## Cenários
@@ -48,3 +50,35 @@ O JSONPlaceholder apenas simula POST, PUT e DELETE: nenhum dado é gravado. Por 
 ## Tecnologias
 
 Postman · JavaScript · Newman
+
+## Integração Contínua (CI/CD)
+
+Este projeto utiliza GitHub Actions para executar automaticamente
+os testes de API desenvolvidos no Postman.
+
+### Como funciona
+
+1. Uma alteração é enviada para a branch `main`.
+2. O GitHub Actions inicia o workflow `API Tests - Newman`.
+3. O ambiente é preparado com Node.js.
+4. O Newman executa a coleção Postman utilizando o ambiente configurado.
+5. Os resultados são apresentados nos logs da execução.
+6. Um relatório JUnit é gerado e disponibilizado como artefato.
+
+### Tecnologias utilizadas
+
+- Postman
+- JavaScript
+- Newman
+- GitHub Actions
+- Node.js
+- JUnit XML
+
+### Resultado da execução
+
+- **5 requisições executadas**
+- **19 assertions aprovadas**
+- **0 falhas**
+
+O workflow também pode ser executado manualmente pela aba
+Actions do repositório.
