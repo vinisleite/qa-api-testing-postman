@@ -1,0 +1,39 @@
+name: API Tests - Newman
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Instalar Newman
+        run: npm install -g newman
+
+      - name: Executar testes de API
+        run: |
+          newman run postman/collection.json \
+            -e postman/environment.json \
+            --reporters cli,junit \
+            --reporter-junit-export results.xml
+
+      - name: Publicar relatorio de testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-test-results
+          path: results.xml
+          if-no-files-found: warn
