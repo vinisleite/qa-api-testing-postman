@@ -53,8 +53,12 @@ Postman · JavaScript · Newman
 
 ## Integração Contínua (CI/CD)
 
-Este projeto utiliza GitHub Actions para executar automaticamente
-os testes de API desenvolvidos no Postman.
+### Evidência da execução no GitHub Actions
+
+A execução automatizada com Newman apresentou
+19 assertions aprovadas e nenhuma falha.
+
+![Execução dos testes no GitHub Actions](evidencias/github-actions-results.png)
 
 ### Como funciona
 
